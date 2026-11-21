@@ -1,7 +1,7 @@
 {
- "version": "1.11",
- "vcode": 11,
- "t": 1794164705306,
- "apk": "https://github.com/Oyama-Mahiro-F/kaoyan-review-app/releases/download/v1.11/kaoyan-review.apk",
- "notes": "408 随机速记章节支持多选：勾选多章混合刷（不选=全部章节），选择持久化，兼容旧单选格式"
+ "version": "1.12",
+ "vcode": 12,
+ "t": 1795297054110,
+ "apk": "https://github.com/Oyama-Mahiro-F/kaoyan-review-app/releases/download/v1.12/kaoyan-review.apk",
+ "notes": "底部栏重构为按科目划分：今日/408/数学/英语/政治/设置 六栏；新增科目枢纽页聚合该科目的错题、随机速记、自查问答、单词、背诵打卡、速记卡与笔记；卡组/问答/清单/笔记页支持按科目过滤"
 }
