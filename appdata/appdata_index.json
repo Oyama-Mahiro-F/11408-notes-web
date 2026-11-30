@@ -1,6 +1,6 @@
 {
- "version": "2026-11-30",
- "t": 1796041820068,
+ "version": "2026-12-01",
+ "t": 1796069575714,
  "files": {
   "words.json": {
    "sha": "eafded7e2f49",
@@ -11,7 +11,7 @@
    "size": 124961
   },
   "quiz.json": {
-   "sha": "f9f320faf97f",
+   "sha": "50d160074f81",
    "size": 229654
   },
   "cards.json": {
@@ -23,16 +23,16 @@
    "size": 216809
   },
   "notes.json": {
-   "sha": "308e54dc1fd6",
-   "size": 6615943
+   "sha": "8278b0f8c0ca",
+   "size": 6622936
   },
   "manifest.json": {
    "sha": "1b7936e08898",
    "size": 40392
   },
   "search.json": {
-   "sha": "b390a76713d9",
-   "size": 5620135
+   "sha": "903f0ef1ebdd",
+   "size": 5637371
   }
  }
 }
