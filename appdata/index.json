@@ -1,6 +1,6 @@
 {
- "version": "2026-11-22",
- "t": 1795297053749,
+ "version": "2026-11-30",
+ "t": 1796041820068,
  "files": {
   "words.json": {
    "sha": "eafded7e2f49",
@@ -23,16 +23,16 @@
    "size": 216809
   },
   "notes.json": {
-   "sha": "dd56c0abffd4",
-   "size": 6559991
+   "sha": "308e54dc1fd6",
+   "size": 6615943
   },
   "manifest.json": {
-   "sha": "14c6061a8884",
-   "size": 40258
+   "sha": "1b7936e08898",
+   "size": 40392
   },
   "search.json": {
-   "sha": "4c1600f3cde8",
-   "size": 5589628
+   "sha": "b390a76713d9",
+   "size": 5620135
   }
  }
 }
