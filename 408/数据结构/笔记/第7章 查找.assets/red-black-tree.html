@@ -139,6 +139,10 @@
         <div class="flex-1 flex flex-col overflow-hidden">
             <!-- 树绘制区域 -->
             <div class="flex-1 tree-area bg-gray-50 relative" id="tree-container">
+                <div id="empty-hint" style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9ca3af;font-size:14px;line-height:1.9;text-align:center;pointer-events:none;">
+                    <div>空树状态 —— 点击「▶ 单步」或「▶▶ 自动」开始演示</div>
+                    <div style="font-size:12px;">默认序列 12, 1, 9, 2, 0, 11, 7 ｜ 共 17 步</div>
+                </div>
                 <svg class="tree-svg" id="tree-svg"></svg>
                 <!-- 节点将由JS动态创建 -->
             </div>
@@ -660,6 +664,10 @@
         const container = document.getElementById('tree-container');
         const svg = document.getElementById('tree-svg');
         const layout = getTreeLayout();
+
+        // 空树时显示提示（有节点后隐藏）
+        const hint = document.getElementById('empty-hint');
+        if (hint) hint.style.display = Object.keys(layout.positions).length ? 'none' : 'flex';
 
         // 调整容器和SVG大小
         container.style.minWidth = layout.treeWidth + 'px';
