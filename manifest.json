@@ -71,6 +71,11 @@
      "path": null,
      "children": [
       {
+       "name": "代码大题救急速成",
+       "path": "408/数据结构/代码大题救急速成.md",
+       "children": []
+      },
+      {
        "name": "作业",
        "path": "408/数据结构/作业.md",
        "children": []
@@ -282,8 +287,38 @@
      "path": null,
      "children": [
       {
+       "name": "IO系统与设备管理",
+       "path": "408/跨学科/IO系统与设备管理.md",
+       "children": []
+      },
+      {
        "name": "中断",
        "path": "408/跨学科/中断.md",
+       "children": []
+      },
+      {
+       "name": "图算法与路由",
+       "path": "408/跨学科/图算法与路由.md",
+       "children": []
+      },
+      {
+       "name": "存储层次与虚拟存储",
+       "path": "408/跨学科/存储层次与虚拟存储.md",
+       "children": []
+      },
+      {
+       "name": "校验码与差错控制",
+       "path": "408/跨学科/校验码与差错控制.md",
+       "children": []
+      },
+      {
+       "name": "磁盘与文件系统",
+       "path": "408/跨学科/磁盘与文件系统.md",
+       "children": []
+      },
+      {
+       "name": "程序执行与内核态",
+       "path": "408/跨学科/程序执行与内核态.md",
        "children": []
       }
      ]
