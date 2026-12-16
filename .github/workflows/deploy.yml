@@ -22,7 +22,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Prepare site files
         run: |
@@ -36,21 +36,36 @@ jobs:
           touch _site/.nojekyll
           echo "Site files prepared."
 
-      - uses: actions/configure-pages@v4
+      - uses: actions/configure-pages@v6
 
       - name: Clean up old artifacts
         run: |
           artifacts=$(gh api repos/${{ github.repository }}/actions/artifacts --jq '.artifacts[] | select(.name=="github-pages") | .id')
           for id in $artifacts; do
             echo "Deleting old artifact $id"
-            gh api repos/${{ github.repository }}/actions/artifacts/$id -X DELETE
+            gh api repos/${{ github.repository }}/actions/artifacts/$id -X DELETE || true
           done
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
+      - name: Wait for artifact availability
+        run: |
+          for i in $(seq 1 15); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count')
+            echo "Attempt $i: found $count artifact(s)"
+            if [ "${count:-0}" -ge 1 ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Artifact metadata still unavailable after waiting."
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
