@@ -479,6 +479,12 @@
 
   function renderTree() {
     treeEl.innerHTML = '';
+    var quizLink = document.createElement('a');
+    quizLink.className = 'tree-quiz';
+    quizLink.href = 'quiz/index.html';
+    quizLink.title = '408 与数学错题刷题';
+    quizLink.innerHTML = '<span class="tree-quiz-ico">🎯</span><span class="tree-quiz-txt">错题刷题</span><span class="tree-quiz-go">→</span>';
+    treeEl.appendChild(quizLink);
     manifest.subjects.forEach(function (s) {
       var wrap = document.createElement('div');
       wrap.className = 'tree-subject';
@@ -758,6 +764,11 @@
       '<div class="home-search"><div class="box"><span>🔍</span><input id="home-search-input" placeholder="搜索笔记关键词..." autocomplete="off"></div>' +
       '<div class="dropdown" id="home-search-dd"></div></div>' +
       '<div class="subject-grid">' + cards + '</div>' +
+      '<a class="quiz-banner" href="quiz/index.html">' +
+        '<span class="quiz-banner-ico">🎯</span>' +
+        '<span class="quiz-banner-body"><b>错题刷题</b>' +
+        '<small>408 四科知识漏洞 + 2017 真题错题 · 高数 / 线代题目精练 · 自动判分、错题本与报告导出</small></span>' +
+        '<span class="quiz-banner-go">进入刷题 →</span></a>' +
       '<p class="footer">基于 Markdown 文件渲染 · sync.py 同步 · 本地部署</p></div>';
     SearchUI.bind($('#home-search-input'), $('#home-search-dd'));
     restoreScroll();
@@ -810,6 +821,7 @@
     manifest.subjects.forEach(function (s) {
       html += '<a data-tab="' + esc(s.name) + '" href="' + subjectHref(s.name, true) + '">' + esc(s.name) + '</a>';
     });
+    html += '<a class="quiz-tab" href="quiz/index.html" title="408 与数学错题刷题">🎯 刷题</a>';
     tabsEl.innerHTML = html;
   }
 

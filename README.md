@@ -24,8 +24,20 @@ vendor/           KaTeX 0.16 + marked 12 + highlight.js 11 + markmap（本地化
 manifest.json     目录树（sync.py 生成）
 search/           分科搜索索引（sync.py 生成，懒加载）
 408/ 数学/ 英语/   同步来的笔记（*.md + *.assets + 思维导图大纲）
+quiz/             错题刷题站（独立子应用：408 与数学错题自测 + 错题本 + 报告导出）
+                  data.json 由 build_quiz_data.py 从 ../考研 抽取生成
 sync.py push.py   同步 / 一键部署
 .github/workflows 部署白名单（push 到 main 触发）
+```
+
+## 错题刷题（`quiz/`）
+
+- 入口：主页左树顶部「🎯 错题刷题」、顶栏「🎯 刷题」、首页底部横幅；也可直接访问 `quiz/index.html`
+- 题库：408 四科《客观题知识漏洞》+ 2017 真题错题（399 题），数学高数/线代《题目.md》+《高数大题》（111 题），共 510 题
+- 更新题库（笔记改动后）：
+
+```bash
+python quiz/build_quiz_data.py --check   # 重新抽取 → quiz/data.json，并校验各科题数
 ```
 
 ## 公式渲染要点（防矩阵/三重积分翻车）

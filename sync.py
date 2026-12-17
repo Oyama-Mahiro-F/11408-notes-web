@@ -25,7 +25,8 @@ SKIP_TOP = {"试卷"}
 # site 仓库内非内容目录（残留清理时不进这些目录）
 NON_CONTENT_DIRS = {"vendor", "css", "js", "search", "node_modules",
                     "_shots", "_edge_profile", "docs", ".github",
-                    "appdata"}   # appdata：复习 App 的数据目录，由 extractor 维护
+                    "appdata",   # appdata：复习 App 的数据目录，由 extractor 维护
+                    "quiz"}      # quiz：错题刷题站（独立子应用，数据由 quiz/build_quiz_data.py 生成）
 # 仓库内源文件（不在考研/源里，同步时保留并并入目录树与搜索索引）
 EXTRA_FILES = {"思维导图大纲.md", "复习自查.md"}
 
