@@ -66,7 +66,8 @@ def parse_key(raw: str):
     if len(uniq) == 1:
         return "single", uniq[0]
     if uniq:
-        return "multi", "".join(uniq)
+        # 多空 / 组合选择题（如「C、A、C、A」「A（海明码）、C（CRC 码）」）不自动判分
+        return "none", ""
     return "none", ""
 
 
@@ -421,7 +422,8 @@ def parse_math_lib():
 
 # ---------------------------------------------------------------- 汇总
 def build():
-    subjects = parse_408_lib() + parse_math_lib()
+    import build_exam_data  # 同目录：数学一 / 英语一 / 408 / 政治 真题
+    subjects = parse_408_lib() + parse_math_lib() + build_exam_data.build_exams()
     total = 0
     for s in subjects:
         for sec in s["sections"]:
@@ -448,6 +450,8 @@ def summarize(data):
 EXPECT = {
     "os": 119, "ds": 48, "co": 142, "net": 80, "zt": 10,
     "gs": 85, "la": 23, "gsbig": 3,
+    # 真题
+    "m1": 895, "en1": 1240, "cs408": 846, "zz": 908,
 }
 
 
